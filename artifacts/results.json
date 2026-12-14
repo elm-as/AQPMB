@@ -1,0 +1,350 @@
+{
+  "dataset": {
+    "hours": 43824,
+    "first_hour": "2010-01-01 00:00:00",
+    "last_hour": "2014-12-31 23:00:00",
+    "pm25_median": 72.0,
+    "hours_above_75_pct": 48.5
+  },
+  "audit": [
+    {
+      "check": "Hours missing from the calendar",
+      "count": 0,
+      "action": "none needed"
+    },
+    {
+      "check": "PM2.5 missing",
+      "count": 2067,
+      "action": "see the next two rows"
+    },
+    {
+      "check": "in gaps of 3 h or less",
+      "count": 176,
+      "action": "linear interpolation, flagged"
+    },
+    {
+      "check": "in longer gaps",
+      "count": 1891,
+      "action": "left missing; longest gap 155 h from 2010-09-21"
+    },
+    {
+      "check": "PM2.5 equal to 0",
+      "count": 2,
+      "action": "kept (instrument floor)"
+    }
+  ],
+  "kpis": {
+    "lgbm_skill_1h_pct": -1.267,
+    "lgbm_skill_6h_pct": 6.0,
+    "lgbm_skill_24h_pct": 11.006,
+    "persistence_rmse_1h": 23.452,
+    "lgbm_rmse_1h": 23.749,
+    "persistence_rmse_24h": 104.605,
+    "lgbm_rmse_24h": 93.092,
+    "climatology_rmse_24h": 102.871,
+    "lgbm_alert_auc_24h": 0.677,
+    "lgbm_alert_recall_24h": 56.202,
+    "median_pm_nw_strong": 15.0,
+    "median_pm_se_calm": 97.0
+  },
+  "errors": [
+    {
+      "horizon": 1,
+      "model": "Climatology (month x hour)",
+      "rmse": 102.6025,
+      "mae": 67.1775,
+      "rmse_log": 1.0247,
+      "n_hours": 17326.0,
+      "skill_vs_persistence_pct": -337.5018
+    },
+    {
+      "horizon": 1,
+      "model": "LightGBM on logs",
+      "rmse": 23.7491,
+      "mae": 12.527,
+      "rmse_log": 0.2503,
+      "n_hours": 17326.0,
+      "skill_vs_persistence_pct": -1.2674
+    },
+    {
+      "horizon": 1,
+      "model": "Persistence",
+      "rmse": 23.4519,
+      "mae": 12.5369,
+      "rmse_log": 0.2729,
+      "n_hours": 17326.0,
+      "skill_vs_persistence_pct": 0.0
+    },
+    {
+      "horizon": 1,
+      "model": "Ridge on logs",
+      "rmse": 23.3324,
+      "mae": 13.0794,
+      "rmse_log": 0.2573,
+      "n_hours": 17326.0,
+      "skill_vs_persistence_pct": 0.5096
+    },
+    {
+      "horizon": 6,
+      "model": "Climatology (month x hour)",
+      "rmse": 102.6468,
+      "mae": 67.1964,
+      "rmse_log": 1.0252,
+      "n_hours": 17272.0,
+      "skill_vs_persistence_pct": -56.5553
+    },
+    {
+      "horizon": 6,
+      "model": "LightGBM on logs",
+      "rmse": 61.6317,
+      "mae": 37.6443,
+      "rmse_log": 0.6041,
+      "n_hours": 17272.0,
+      "skill_vs_persistence_pct": 6.0003
+    },
+    {
+      "horizon": 6,
+      "model": "Persistence",
+      "rmse": 65.5659,
+      "mae": 40.6567,
+      "rmse_log": 0.7325,
+      "n_hours": 17272.0,
+      "skill_vs_persistence_pct": 0.0
+    },
+    {
+      "horizon": 6,
+      "model": "Ridge on logs",
+      "rmse": 61.8932,
+      "mae": 38.9124,
+      "rmse_log": 0.6177,
+      "n_hours": 17272.0,
+      "skill_vs_persistence_pct": 5.6015
+    },
+    {
+      "horizon": 24,
+      "model": "Climatology (month x hour)",
+      "rmse": 102.8706,
+      "mae": 67.2857,
+      "rmse_log": 1.0268,
+      "n_hours": 17227.0,
+      "skill_vs_persistence_pct": 1.6584
+    },
+    {
+      "horizon": 24,
+      "model": "LightGBM on logs",
+      "rmse": 93.0925,
+      "mae": 61.704,
+      "rmse_log": 0.9713,
+      "n_hours": 17227.0,
+      "skill_vs_persistence_pct": 11.0061
+    },
+    {
+      "horizon": 24,
+      "model": "Persistence",
+      "rmse": 104.6054,
+      "mae": 71.6807,
+      "rmse_log": 1.1957,
+      "n_hours": 17227.0,
+      "skill_vs_persistence_pct": 0.0
+    },
+    {
+      "horizon": 24,
+      "model": "Ridge on logs",
+      "rmse": 92.6968,
+      "mae": 61.1205,
+      "rmse_log": 0.9395,
+      "n_hours": 17227.0,
+      "skill_vs_persistence_pct": 11.3843
+    }
+  ],
+  "alerts": [
+    {
+      "horizon": 1,
+      "model": "Climatology (month x hour)",
+      "auc": 0.5137,
+      "recall_pct": 23.8445,
+      "precision_pct": 50.3303,
+      "false_alarm_pct": 21.6789,
+      "exceedance_pct": 47.9511
+    },
+    {
+      "horizon": 1,
+      "model": "LightGBM on logs",
+      "auc": 0.9844,
+      "recall_pct": 93.7169,
+      "precision_pct": 93.4357,
+      "false_alarm_pct": 6.0656,
+      "exceedance_pct": 47.9511
+    },
+    {
+      "horizon": 1,
+      "model": "Persistence",
+      "auc": 0.9813,
+      "recall_pct": 93.2956,
+      "precision_pct": 93.3068,
+      "false_alarm_pct": 6.1654,
+      "exceedance_pct": 47.9511
+    },
+    {
+      "horizon": 1,
+      "model": "Ridge on logs",
+      "auc": 0.9833,
+      "recall_pct": 94.2224,
+      "precision_pct": 92.9139,
+      "false_alarm_pct": 6.6201,
+      "exceedance_pct": 47.9511
+    },
+    {
+      "horizon": 6,
+      "model": "Climatology (month x hour)",
+      "auc": 0.5131,
+      "recall_pct": 23.6715,
+      "precision_pct": 50.3597,
+      "false_alarm_pct": 21.4858,
+      "exceedance_pct": 47.9389
+    },
+    {
+      "horizon": 6,
+      "model": "LightGBM on logs",
+      "auc": 0.8936,
+      "recall_pct": 81.1473,
+      "precision_pct": 80.4093,
+      "false_alarm_pct": 18.2051,
+      "exceedance_pct": 47.9389
+    },
+    {
+      "horizon": 6,
+      "model": "Persistence",
+      "auc": 0.863,
+      "recall_pct": 77.8019,
+      "precision_pct": 77.7925,
+      "false_alarm_pct": 20.4515,
+      "exceedance_pct": 47.9389
+    },
+    {
+      "horizon": 6,
+      "model": "Ridge on logs",
+      "auc": 0.8875,
+      "recall_pct": 80.7367,
+      "precision_pct": 79.1405,
+      "false_alarm_pct": 19.5952,
+      "exceedance_pct": 47.9389
+    },
+    {
+      "horizon": 24,
+      "model": "Climatology (month x hour)",
+      "auc": 0.5118,
+      "recall_pct": 22.28,
+      "precision_pct": 50.1224,
+      "false_alarm_pct": 20.4802,
+      "exceedance_pct": 48.0176
+    },
+    {
+      "horizon": 24,
+      "model": "LightGBM on logs",
+      "auc": 0.677,
+      "recall_pct": 56.2016,
+      "precision_pct": 62.1773,
+      "false_alarm_pct": 31.5801,
+      "exceedance_pct": 48.0176
+    },
+    {
+      "horizon": 24,
+      "model": "Persistence",
+      "auc": 0.654,
+      "recall_pct": 59.1997,
+      "precision_pct": 59.0926,
+      "false_alarm_pct": 37.8559,
+      "exceedance_pct": 48.0176
+    },
+    {
+      "horizon": 24,
+      "model": "Ridge on logs",
+      "auc": 0.697,
+      "recall_pct": 57.2292,
+      "precision_pct": 63.5351,
+      "false_alarm_pct": 30.3406,
+      "exceedance_pct": 48.0176
+    }
+  ],
+  "wind": [
+    {
+      "wind_dir": "NE",
+      "wind_band": "< 5",
+      "median_pm25": 84.0,
+      "n_hours": 3353
+    },
+    {
+      "wind_dir": "NE",
+      "wind_band": "5-20",
+      "median_pm25": 25.0,
+      "n_hours": 949
+    },
+    {
+      "wind_dir": "NE",
+      "wind_band": "20-50",
+      "median_pm25": 17.0,
+      "n_hours": 351
+    },
+    {
+      "wind_dir": "NW",
+      "wind_band": "< 5",
+      "median_pm25": 83.5,
+      "n_hours": 3870
+    },
+    {
+      "wind_dir": "NW",
+      "wind_band": "5-20",
+      "median_pm25": 50.0,
+      "n_hours": 3754
+    },
+    {
+      "wind_dir": "NW",
+      "wind_band": "20-50",
+      "median_pm25": 22.0,
+      "n_hours": 2110
+    },
+    {
+      "wind_dir": "NW",
+      "wind_band": "> 50",
+      "median_pm25": 15.0,
+      "n_hours": 3798
+    },
+    {
+      "wind_dir": "SE",
+      "wind_band": "< 5",
+      "median_pm25": 97.0,
+      "n_hours": 4858
+    },
+    {
+      "wind_dir": "SE",
+      "wind_band": "5-20",
+      "median_pm25": 91.0,
+      "n_hours": 4989
+    },
+    {
+      "wind_dir": "SE",
+      "wind_band": "20-50",
+      "median_pm25": 85.0,
+      "n_hours": 3641
+    },
+    {
+      "wind_dir": "SE",
+      "wind_band": "> 50",
+      "median_pm25": 89.0,
+      "n_hours": 1154
+    },
+    {
+      "wind_dir": "cv",
+      "wind_band": "< 5",
+      "median_pm25": 99.0,
+      "n_hours": 8648
+    },
+    {
+      "wind_dir": "cv",
+      "wind_band": "5-20",
+      "median_pm25": 92.0,
+      "n_hours": 258
+    }
+  ]
+}
